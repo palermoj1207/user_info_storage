@@ -1,0 +1,104 @@
+from pathlib import Path
+import json
+
+
+def get_stored_username(path):
+    """Get stored username if available"""
+    if path.exists():
+        contents = path.read_text()
+        # do what I did here, read the username from the dictionary
+        dict = json.loads(contents)
+        username = dict["username"]
+        return username
+    else:
+        return None
+
+def get_new_username(path):
+    """Prompt for a new username."""
+    username = input("What is your name? ")
+    contents = json.dumps(username)
+    path.write_text(contents)
+    return username
+
+def get_new_number(path):
+    """Prompt the user for their favorite number"""
+    number = input("What is your favorite number? ")
+    contents = json.dumps(number)
+    path.write_text(contents)
+    return number
+
+def get_stored_number(path):
+    """Get the stored number if it exists"""
+    if path.exists():
+        contents = path.read_text()
+        dict = json.loads(contents)
+        number = dict["favorite number"]
+        return number
+    else:
+        return None
+
+def get_new_birthday(path):
+    """Prompt the user for their birthday"""
+    birthday = input("What is your birthday? ")
+    contents = json.dumps(birthday)
+    path.write_text(contents)
+    return birthday
+
+def get_stored_birthday(path):
+    """Get the stored birthday if it exists"""
+    if path.exists():
+        contents = path.read_text()
+        dict = json.loads(contents)
+        birthday = dict["birthday"]
+        return birthday
+    else:
+        return None
+
+def get_dictionary(path):
+    """Get the stored dictionary if it exists"""
+    if path.exists():
+        contents = path.read_text()
+        dict = json.loads(contents)
+        return dict
+    else:
+        info = {
+        "username": "",
+        "favorite number": "",
+        "birthday": ""
+    }
+        return info
+
+def greet_user():
+    """Greet the user by name."""
+    path = Path("username.json")
+    username = get_stored_username(path)
+    number = get_stored_number(path)
+    birthday = get_stored_birthday(path)
+    info = get_dictionary(path)
+
+    if username:
+        print(f"Your username is {info["username"]}")
+    else:
+        username = get_new_username(path)
+        print(f"Okay, we'll remember you next time {username}")
+        info["username"] = username
+
+    if number:
+        print(f"Your favorite number is {info["favorite number"]}")
+    else:
+        number = get_new_number(path)
+        print(f"Okay, we'll remember that next time. \nFavorite number: {number}.")
+        info["favorite number"] = number
+    
+    if birthday:
+        print(f"Your birthday is {info["birthday"]}")
+    else:
+        birthday = get_new_birthday(path)
+        print(f"Okay, we'll remember that next time. \nBirthday: {birthday}.")
+        info["birthday"] = birthday
+    
+    new_dict = json.dumps(info)
+    path.write_text(new_dict)
+
+
+greet_user()
